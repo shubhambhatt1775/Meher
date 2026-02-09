@@ -1,0 +1,139 @@
+/* Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    margin: 20px 25px;
+    border-top: 2px solid #bbb2b2;
+    border-bottom: 2px solid #bbb2b2;
+    position: relative;
+}
+
+.logo h2 {
+    font-weight: bolder;
+    margin: 0;
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 17px;
+    font-weight: 500;
+    color: #bbb2b2;
+    transition: color 0.3s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    color: black;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #bbb2b2;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-icon:hover {
+    border-color: black;
+    color: black;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 40px;
+    border: 1px solid #bbb2b2;
+    border-radius: 50px;
+    font-size: 17px;
+    background-color: white;
+    color: black;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background-color: black;
+    color: white;
+    border-color: black;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: black;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .navbar {
+        margin: 10px 15px;
+        padding: 15px 0;
+        border: none;
+        /* Simplify border on mobile if desired, or keep it */
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+        /* Hidden by default */
+        gap: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-actions {
+        display: none;
+        /* Often hidden or moved inside menu on mobile */
+    }
+
+    /* Option: Move actions inside menu */
+    .nav-links .nav-actions-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .contact-btn {
+        width: 100%;
+    }
+}

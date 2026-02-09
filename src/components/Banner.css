@@ -1,0 +1,38 @@
+.banner-container {
+    width: 95%;
+    background-color: #fafafa;
+    border-radius: 30px;
+    padding: 30px;
+    box-sizing: border-box;
+    margin: 30px auto;
+    /* Center it */
+}
+
+.banner-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Children Components if needed, but they seem to be imported. 
+   Assuming BannerContent and BannerImage might have inline styles too.
+   We should probably check them, but for now parent flex control helps. */
+
+@media (max-width: 768px) {
+    .banner-container {
+        width: 100%;
+        margin: 20px 0;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .banner-content-wrapper {
+        flex-direction: column-reverse;
+        /* Image usually on top on mobile, or bottom? 
+                                          Let's stick to column for now, content first? */
+        flex-direction: column;
+        text-align: center;
+    }
+}
